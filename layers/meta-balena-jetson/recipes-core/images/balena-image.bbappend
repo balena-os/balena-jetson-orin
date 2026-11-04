@@ -35,6 +35,15 @@ BALENA_BOOT_PARTITION_FILES:append = " \
     extra_uEnv.txt:/extra_uEnv.txt \
 "
 
+# The balena bootloader, its extlinux.conf and the device-trees are
+# installed by balena-image.inc, the bootenv is only used by the OS image
+BALENA_BOOT_PARTITION_FILES:append:jetson-orin-nano-devkit-nvme = " \
+    balena-bootloader/bootenv:/bootenv \
+"
+BALENA_BOOT_PARTITION_FILES:append:jetson-orin-nano-seeed-j3010 = " \
+    balena-bootloader/bootenv:/bootenv \
+"
+
 PART_SPEC_FILE = "partition_specification234.txt"
 PART_SPEC_FILE:jetson-orin-nano-devkit-nvme = "partition_specification234_orin_nano.txt"
 PART_SPEC_FILE:jetson-orin-nx-seeed-j4012 = "partition_specification234_orin_nano.txt"
@@ -68,6 +77,8 @@ IMAGE_INSTALL:append = " \
 "
 
 IMAGE_INSTALL:append:forecr-dsb-ornx-orin-nano-8gb = " can-utils "
+IMAGE_INSTALL:append:jetson-orin-nano-devkit-nvme = " grub-editenv "
+IMAGE_INSTALL:append:jetson-orin-nano-seeed-j3010 = " grub-editenv "
 
 check_size() {
     file_path=${1}
