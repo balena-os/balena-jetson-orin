@@ -45,6 +45,14 @@ The camera payload ships (via `tegra-libraries-camera`'s RDEPENDS on
 `tegra-argus-daemon`), keeping the payload monolithic so a later cycle does not
 need a new image.
 
+## Licenses
+
+The image recipe sets `COPY_LIC_MANIFEST` and `COPY_LIC_DIRS`, so the extension
+carries `/usr/share/common-licenses/license.manifest` and one directory per
+installed package with the license files bitbake collected for its recipe. oe-core
+writes them at the end of `do_rootfs`, before the `IMAGE_PREPROCESS_COMMAND`
+functions run, and none of those touch `/usr/share`.
+
 ## The boot oneshot
 
 `balena-nvidia-setup.service` runs once per boot, ordered

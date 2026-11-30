@@ -24,6 +24,11 @@ IMAGE_INSTALL = "base-files \
     tegra-libraries-camera \
     balena-nvidia-setup"
 
+# Ship the license texts of every installed package, plus license.manifest,
+# under /usr/share/common-licenses in the extension.
+COPY_LIC_MANIFEST = "1"
+COPY_LIC_DIRS = "1"
+
 # IMAGE_FSTYPES, IMAGE_LINGUAS, VIRTUAL-RUNTIME_init_manager and INITRAMFS_IMAGE
 # are all set by balena-hostapp-extension.bbclass - no need to repeat them.
 
