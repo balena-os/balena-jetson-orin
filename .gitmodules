@@ -38,3 +38,7 @@
 	path = layers/meta-tegra-compulab
 	url = https://github.com/compulab-yokneam/meta-tegra-compulab.git
 	branch = edgeai-orn-balena-7.2
+[submodule "layers/meta-balena-jetson-sb"]
+	path = layers/meta-balena-jetson-sb
+	url = https://github.com/balena-os/meta-balena-jetson-sb.git
+	branch = poc_orin_nano_sb
