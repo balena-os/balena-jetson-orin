@@ -28,7 +28,7 @@ SRC_URI:append = " \
 "
 
 SRC_URI:append:jetson-orin-nano-devkit-nvme = " \
-    file://0001-Orin-Nano-Integrate-with-balenaOS-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
+    file://0001-Orin-Nano-devkit-NVME-Integrate-with-balenaOS-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
 "
 
 SRC_URI:append:jetson-orin-nano-seeed-j3010 = " \
