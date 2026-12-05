@@ -1,6 +1,16 @@
 Change log
 -----------
 
+# v9.3.1
+## (2026-12-05)
+
+* conf/templates: Limit the number of parallel bitbake tasks [Alexandru Costache]
+* layers/meta-balena: Update to v9.3.0 [Shaun Mulligan]
+* Update balena-yocto-scripts to 763a402476ad3c66628e43c4982a30a39ce7a8aa [Shaun Mulligan]
+* Build the NVIDIA container runtime extension for Orin Nano, AGX Orin 64GB and Orin NX J4012 [Shaun Mulligan]
+* Add the meta-nvidia-container-runtime layer [Shaun Mulligan]
+* Fix CSI camera capture by enabling VIDEOBUF2_DMA_CONTIG [Shaun Mulligan]
+
 # v9.1.1+rev1
 ## (2026-11-22)
 

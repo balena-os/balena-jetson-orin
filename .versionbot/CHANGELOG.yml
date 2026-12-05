@@ -1,4 +1,197 @@
 - commits:
+    - subject: "conf/templates: Limit the number of parallel bitbake tasks"
+      hash: 558a1b1371888fb9d3407b352a92f9bdecde418e
+      body: |
+        ... to avoid OOM and thus prevent the build for EdgeAI Orin NX
+        from beeing halted on the public builders.
+      footer:
+        Changelog-entry: "conf/templates: Limit the number of parallel bitbake tasks"
+        changelog-entry: "conf/templates: Limit the number of parallel bitbake tasks"
+        Signed-off-by: Alexandru Costache <alexandru@balena.io>
+        signed-off-by: Alexandru Costache <alexandru@balena.io>
+      author: Alexandru Costache
+      nested: []
+    - subject: "layers/meta-balena: Update to v9.3.0"
+      hash: de09b6fd0191f8ff942a568d03c766030d1e5361
+      body: |
+        Brings in balena-supervisor v20, which supports hostapp extensions.
+        Also brings in fix for cloud suite supervisor startup checks.
+      footer:
+        Changelog-entry: "layers/meta-balena: Update to v9.3.0"
+        changelog-entry: "layers/meta-balena: Update to v9.3.0"
+        Signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+        signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+      author: Shaun Mulligan
+      nested: []
+    - subject: Update balena-yocto-scripts to 763a402476ad3c66628e43c4982a30a39ce7a8aa
+      hash: c57229f1ccac2021945cefeb9dc8e2c8ba01a6c0
+      body: |
+        The hostApp deploy needs a balena CLI that accepts `runtime: extension`.
+        balena-yocto-scripts v1.44.5 switched the deploy job to the
+        os-profiles-with-runtimes CLI channel, so the extension machines no
+        longer need pinning to a draft branch. Bump the submodule and every
+        workflow to the released 763a402 (v1.44.10) instead.
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to 763a402476ad3c66628e43c4982a30a39ce7a8aa
+        changelog-entry: Update balena-yocto-scripts to 763a402476ad3c66628e43c4982a30a39ce7a8aa
+        Signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+        signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+      author: Shaun Mulligan
+      nested: []
+    - subject: Build the NVIDIA container runtime extension for Orin Nano, AGX Orin
+        64GB and Orin NX J4012
+      hash: c24d6abfdd462f9b30eebe1658712bf248fcb3d6
+      body: >
+        Declare the extension in the hostapp composition of three machines
+
+        (jetson-orin-nano-devkit-nvme, jetson-agx-orin-devkit-64gb,
+
+        jetson-orin-nx-seeed-j4012). The workflow keys off MACHINE.hostapp.yml,
+        so
+
+        each device type that ships the extension needs its own; the files
+        differ
+
+        only in the machine name.
+
+
+        The service follows the meta-balena v9.1.0 contract: network_mode: none,
+
+        runtime: extension, and a labels block that agrees with what the recipe
+
+        stamps at import (class=overlay, override=200).
+
+
+        It sits behind a `nvidia` compose profile, so a fleet opts in after
+
+        provisioning rather than every device carrying the extension. Activation
+        is
+
+        a POST to /resin/application_profile with activates__profile_name:
+        nvidia.
+
+
+        balena-yocto-scripts builds the hostapp and every extension in one
+        bitbake
+
+        invocation with one configuration, so the layer joins the default
+        bblayers
+
+        template. It changes neither DISTRO_FEATURES nor the build Go version,
+        and
+
+        modifies no recipe the base image installs.
+      footer:
+        Changelog-entry: Build the NVIDIA container runtime extension for Orin Nano, AGX
+          Orin 64GB and Orin NX J4012
+        changelog-entry: Build the NVIDIA container runtime extension for Orin Nano, AGX
+          Orin 64GB and Orin NX J4012
+        Signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+        signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+      author: Shaun Mulligan
+      nested: []
+    - subject: Add the meta-nvidia-container-runtime layer
+      hash: c2ee484763c3d97a104a7e11ac52c03c9cf449d9
+      body: >
+        A Yocto layer that builds a balenaOS hostapp-extension carrying the
+        NVIDIA
+
+        container runtime stack, so stock NGC containers run non-privileged:
+
+            balena run --rm --runtime=nvidia nvcr.io/nvidia/cuda:... nvidia-smi
+
+        No --privileged, no host bind-mounts of /usr/lib/aarch64-linux-gnu, no
+
+        per-application driver juggling, and no NVIDIA toolkit in the base OS
+        image.
+
+
+        Legacy --runtime=nvidia route only; CDI is deliberately not shipped.
+        There
+
+        is no supervisor dependency - the extension configures balena-engine
+
+        directly.
+
+
+        The layer's canonical home is a standalone repo, currently
+
+        github.com/shaunmulligan/meta-nvidia-container-runtime, intended to move
+
+        under balena-os/ and be consumed as a submodule. It is vendored here so
+        this
+
+        PR is reviewable in one place; the submodule swap is a follow-up.
+
+
+        Layer docs live in layers/meta-nvidia-container-runtime/docs/ -
+        design.md
+
+        for why it is shaped this way, rootfs-assembly.md for the image recipe's
+
+        preprocess functions and the failures behind each, toolkit.md for how
+        the
+
+        NVIDIA container recipes are sourced from meta-tegra and the CVE floor
+        that
+
+        guards them.
+
+
+        Targets meta-balena v9.1.0. The image is an override extension, so the
+        build
+
+        fails if any package pulls /usr/libexec/os-helpers-* into it.
+
+
+        Validated end to end on an Orin Nano Devkit NVMe, balenaOS 7.9.3 /
+        JetPack
+
+        7.2: CUDA acceptance (driver 595.78, CUDA 13.2) and IMX219 CSI capture
+
+        through Argus, both from stock NGC containers, non-privileged.
+      footer:
+        Changelog-entry: Add the meta-nvidia-container-runtime layer
+        changelog-entry: Add the meta-nvidia-container-runtime layer
+        Signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+        signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+      author: Shaun Mulligan
+      nested: []
+    - subject: Fix CSI camera capture by enabling VIDEOBUF2_DMA_CONTIG
+      hash: aa258f8f12a1730d73c0a2679b68e88ec6143dba
+      body: >
+        CONFIG_VIDEOBUF2_DMA_CONTIG is a select-only symbol (tristate, no
+        prompt),
+
+        so kconfig silently drops it from a config fragment. The generated
+        .config
+
+        on master carries no trace of it while the build reports success.
+
+        tegra_camera then fails channel init at vb2_queue_init
+
+        (WARN_ON(!q->mem_ops)), /dev/video0 never appears, and CSI capture is
+
+        broken.
+
+
+        Pull it in with CONFIG_VIDEO_MEM2MEM_DEINTERLACE=m instead, a generic
+
+        software m2m driver that selects VIDEOBUF2_DMA_CONTIG and claims no
+        Tegra
+
+        hardware.
+      footer:
+        Changelog-entry: Fix CSI camera capture by enabling VIDEOBUF2_DMA_CONTIG
+        changelog-entry: Fix CSI camera capture by enabling VIDEOBUF2_DMA_CONTIG
+        Signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+        signed-off-by: Shaun Mulligan <shaun.mulligan@balena.io>
+      author: Shaun Mulligan
+      nested: []
+  version: 9.3.1
+  title: ""
+  date: 2026-12-05T14:26:19.355Z
+- commits:
     - subject: Update balena-yocto-scripts to ff4bd1ead1e0ae80007c5fa7edc695d91e3974c2
       hash: 42df791e3c26385e2103032b4f1a5f3c84f63ff0
       body: Update balena-yocto-scripts
