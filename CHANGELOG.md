@@ -1,6 +1,31 @@
 Change log
 -----------
 
+# v9.3.3
+## (2026-12-06)
+
+
+<details>
+<summary> Update layers/meta-balena to 01c6d915780f5c0ced447a3b24ded5a60a436329 [balena-renovate[bot]] </summary>
+
+> ## meta-balena-9.3.3
+> ### (2026-12-05)
+> 
+> * initrdscripts: remove clk_ and pd_ignore_unused params before kexec [Michal Toman]
+> * hup-hooks: reset bootcount after updating the balena bootloader [Michal Toman]
+> 
+> ## meta-balena-9.3.2
+> ### (2026-12-04)
+> 
+> * classes/resin-u-boot: Fix the crc32 command for Yocto 5.1 and U-Boot [guille-vega]
+> * classes/image_types_balena: Define a conversion command for sig [guille-vega]
+> * initramfs-framework, resin-init-flasher: Depend on libdevmapper [guille-vega]
+> * os-helpers-fs: Accept version 3 of the device-mapper udev rules [guille-vega]
+> * initramfs-framework: Keep the /run mounted by init in prepare [guille-vega]
+> 
+
+</details>
+
 # v9.3.1
 ## (2026-12-05)
 
