@@ -27,9 +27,9 @@ BALENA_STORAGE = "overlay2"
 #BALENA_RAW_IMG_COMPRESSION ?= "xz"
 
 # Parallelism Options
-BB_PRESSURE_MAX_MEMORY:edgeai-orn-nx = "15000"
-BB_NUMBER_THREADS:edgeai-orn-nx ?= "${@int(oe.utils.cpu_count() / 2)}"
-PARALLEL_MAKE:edgeai-orn-nx ?= "-j ${@int(oe.utils.cpu_count() / 2)}"
+#BB_PRESSURE_MAX_MEMORY:edgeai-orn-nx = "15000"
+BB_NUMBER_THREADS ?= "${@int(oe.utils.cpu_count() / 4)}"
+PARALLEL_MAKE ?= "-j ${@int(oe.utils.cpu_count() / 4)}"
 
 # Resin specific distros
 DISTRO ?= "resin-systemd"
