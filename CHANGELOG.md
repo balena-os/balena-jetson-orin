@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.3.3+rev1
+## (2026-12-09)
+
+* conf/templates: Limit number of parallel jobs for the EdgeAI Orin specifically [Alexandru Costache]
+
 # v9.3.3
 ## (2026-12-06)
 
