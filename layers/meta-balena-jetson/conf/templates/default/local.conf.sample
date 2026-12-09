@@ -27,8 +27,14 @@ BALENA_STORAGE = "overlay2"
 #BALENA_RAW_IMG_COMPRESSION ?= "xz"
 
 # Parallelism Options
-BB_NUMBER_THREADS ?= "${@int(oe.utils.cpu_count() / 2)}"
+BB_NUMBER_THREADS ?= "${@oe.utils.cpu_count()}"
 PARALLEL_MAKE ?= "-j ${@oe.utils.cpu_count()}"
+
+# The build container for this board is
+# killed due to OOM. We thus limit the number
+# of parallel jobs for this board specifically.
+BB_NUMBER_THREADS:edgeai-orn-nx = "${@int(oe.utils.cpu_count() / 4)}"
+PARALLEL_MAKE:edgeai-orn-nx = "-j ${@int(oe.utils.cpu_count() / 4)}"
 
 # Resin specific distros
 DISTRO ?= "resin-systemd"
