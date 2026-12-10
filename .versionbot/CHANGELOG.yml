@@ -1,4 +1,31 @@
 - commits:
+    - subject: Boot the Orin Nano using balena bootloader
+      hash: 4ec51e4f4a9fc3bd9c8c6480031fb37ce9136f13
+      body: |
+        Currently we patch L4TLauncher to understand balenaOS partition schema,
+        pick the correct A/B partition for root and implement rollbacks.
+
+        This patch replaces most of this logic with the balena bootloader.
+
+        Patches to L4TLauncher are simplified and A/B logic, as well as other
+        features (e.g. custom firmware path) are implemented in the balena
+        bootloader, just as on any other device type.
+
+        This affects 3 Orin Nano based device types:
+        * forecr-dsb-ornx-orin-nano-8gb
+        * jetson-orin-nano-devkit-nvme
+        * jetson-orin-nano-seeed-j3010
+      footer:
+        Changelog-entry: Boot the Orin Nano using balena bootloader
+        changelog-entry: Boot the Orin Nano using balena bootloader
+        Signed-off-by: Michal Toman <michalt@balena.io>
+        signed-off-by: Michal Toman <michalt@balena.io>
+      author: Michal Toman
+      nested: []
+  version: 9.3.3+rev2
+  title: ""
+  date: 2026-12-10T19:10:46.180Z
+- commits:
     - subject: "conf/templates: Limit number of parallel jobs for the EdgeAI Orin
         specifically"
       hash: cfc00b7ecb4d898e0e6201b9c20deb03248d7fa3

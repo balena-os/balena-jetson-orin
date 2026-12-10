@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.3.3+rev2
+## (2026-12-10)
+
+* Boot the Orin Nano using balena bootloader [Michal Toman]
+
 # v9.3.3+rev1
 ## (2026-12-09)
 
