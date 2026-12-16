@@ -31,6 +31,15 @@ SRC_URI:append:forecr-dsb-ornx-orin-nano-8gb = " \
     file://forecr-dsb-ornx-lan/tegra234-p3768-0000+p3767-0003-nv-super.dtb \
 "
 
+SRC_URI:append:forecr-dsb-ornx-orin-nx-16gb = " \
+    file://forecr-dsb-ornx-nx/tegra234-p3768-0000+p3767-0000-nv.dtb  \
+    file://forecr-dsb-ornx-nx/tegra234-p3768-0000+p3767-0000-nv-super.dtb  \
+    file://forecr-dsb-ornx-nx/tegra234-p3768-0000+p3767-0001-nv.dtb  \
+    file://forecr-dsb-ornx-nx/tegra234-p3768-0000+p3767-0001-nv-super.dtb \
+    file://forecr-dsb-ornx-nx/tegra234-p3767-camera-dsboard-ornx-imx219.dtbo \
+    file://forecr-dsb-ornx-nx/tegra234-p3767-camera-dsboard-ornx-imx477.dtbo \
+"
+
 SRC_URI:append:jetson-agx-orin-devkit = " \
     file://avermedia-d315/tegra234-p3737-0000+p3701-0000-nv-d315.dtb \
     file://avermedia-d315/tegra234-p3737-0000+p3701-0004-nv-d315.dtb \
@@ -64,6 +73,15 @@ do_install:forecr-dsb-ornx-orin-nano-8gb() {
 	install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-lan/${DTBNAME}" "${D}/boot/${DTBNAME}"
         install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-lan/tegra234-p3768-0000+p3767-0003-nv-super.dtb" "${D}/boot/tegra234-p3768-0000+p3767-0003-nv-super.dtb"
 }
+
+do_install:forecr-dsb-ornx-orin-nx-16gb() {
+        install -d ${D}/boot/
+        install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-nx/${DTBNAME}" "${D}/boot/${DTBNAME}"
+        install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-nx/tegra234-p3768-0000+p3767-0000-nv-super.dtb" "${D}/boot/tegra234-p3768-0000+p3767-0000-nv-super.dtb"
+	install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-nx/tegra234-p3767-camera-dsboard-ornx-imx477.dtbo" "${D}/boot/tegra234-p3767-camera-dsboard-ornx-imx477.dtbo"
+	install -m 0644 "${UNPACKDIR}/forecr-dsb-ornx-nx/tegra234-p3767-camera-dsboard-ornx-imx219.dtbo" "${D}/boot/tegra234-p3767-camera-dsboard-ornx-imx219.dtbo"
+}
+
 
 do_install:append:jetson-orin-nano-devkit-nvme() {
 	install -m 0644 "${DEPLOY_DIR_IMAGE}/devicetree/tegra234-p3768-0000+p3767-0005-nv.dtb" "${D}/boot/tegra234-p3768-0000+p3767-0005-nv.dtb"
@@ -146,6 +164,13 @@ FILES:${PN}:forecr-dsb-ornx-orin-nano-8gb += " \
 	/boot/tegra234-p3768-0000+p3767-0003-nv-super.dtb \
 	/boot/tegra234-p3768-0000+p3767-0005-nv.dtb \
 	/boot/tegra234-p3768-0000+p3767-0005-nv-super-ths1-no-dma.dtb \
+"
+
+FILES:${PN}:forecr-dsb-ornx-orin-nx-16gb += " \
+	/boot \
+	/boot/tegra234-p3767-camera-dsboard-ornx-imx477.dtbo \
+	/boot/tegra234-p3767-camera-dsboard-ornx-imx219.dtbo \
+	/boot/tegra234-p3768-0000+p3767-0000-nv-super.dtb \
 "
 
 FILES:${PN}:jetson-orin-nano-seeed-j3010 += " \

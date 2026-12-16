@@ -14,7 +14,7 @@ Index: 1.0-r4/migrate
  # Main module function
  migrate_run() {
 +    jetson_orin_capsule=$(find "${ROOTFS_DIR}" -xdev -type f -name "TEGRA_BL_*Cap*")
-+    jetson_orin_boot_artifact=$(find "${ROOTFS_DIR}" -xdev -type f -name "boot0.img.gz")
++    jetson_orin_boot_artifact=$(find "${ROOTFS_DIR}" -xdev -type f -name "@@BOOT_ARTIFACT@@")
      # Find the raw image in the rootfs partition
      image=$(find "${ROOTFS_DIR}" -xdev -type f -name "${BALENA_IMAGE}")
      kernel_images=$(find "${ROOTFS_DIR}" -xdev -type f -name "@@KERNEL_IMAGETYPE@@*")

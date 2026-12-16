@@ -17,9 +17,8 @@ BOOTBLOB:jetson-orin-nano-devkit-nvme = "boot0_orin_nano_devkit_nvme_super.img.g
 BOOTBLOB:jetson-orin-nx-seeed-j4012 = "boot0_orin_nx_seed_j4012.img.gz"
 BOOTBLOB:jetson-orin-nano-seeed-j3010 = "boot0_orin_nano_seeed_j3010_super.img.gz"
 
-# Forecr bootloader blobs built with L4T 36.3 with the vendor BSP applied
-# (pinmux, gpio, uphy, eeprom dtbs -- follow replace_bsp_files.sh from the BSP)
-# Note the -dynamic overlay goes into the bootloader as well.
+# The flasher writes the QSPI from the qspi_flash_package built by uefi-capsule-container
+BOOTBLOB:forecr-dsb-ornx-orin-nx-16gb = ""
 BOOTBLOB:forecr-dsb-ornx-orin-nano-8gb = "boot0_forecr_dsb_ornx_lan_orin_nano_8gb.img.gz"
 
 PARTSPEC:jetson-agx-orin-devkit = "partition_specification234.txt"
@@ -29,25 +28,29 @@ PARTSPEC:jetson-orin-nx-seeed-j4012 = "partition_specification234_orin_nano.txt"
 PARTSPEC:jetson-orin-nano-seeed-j3010 = "partition_specification234_orin_nano.txt"
 PARTSPEC:jetson-agx-orin-devkit-64gb = "partition_specification234_orin_nano.txt"
 PARTSPEC:forecr-dsb-ornx-lan = "partition_specification234_orin_nano.txt"
+PARTSPEC:forecr-dsb-ornx-orin-nx-16gb = "partition_specification234_orin_nano.txt"
 
 BINARY_INSTALL_PATH = "/opt/tegra-binaries/"
 
 SRC_URI = " \
-    file://${BOOTBLOB};unpack=0 \
+    ${@'file://%s;unpack=0' % d.getVar('BOOTBLOB') if d.getVar('BOOTBLOB') else ''} \
     file://${PARTSPEC} \
 "
 
 do_install() {
-    # Ensure install is not executed until
-    # do_unpack copies the archive
-    while [ ! -f ${UNPACKDIR}/${BOOTBLOB} ]
-    do
-        sleep 1
-        bbwarn "waiting for ${UNPACKDIR}/${BOOTBLOB}"
-    done
-
     install -d ${D}/${BINARY_INSTALL_PATH}
-    install ${UNPACKDIR}/${BOOTBLOB} ${D}/${BINARY_INSTALL_PATH}/boot0.img.gz
+
+    if [ -n "${BOOTBLOB}" ]; then
+        # Ensure install is not executed until
+        # do_unpack copies the archive
+        while [ ! -f ${UNPACKDIR}/${BOOTBLOB} ]
+        do
+            sleep 1
+            bbwarn "waiting for ${UNPACKDIR}/${BOOTBLOB}"
+        done
+
+        install ${UNPACKDIR}/${BOOTBLOB} ${D}/${BINARY_INSTALL_PATH}/boot0.img.gz
+    fi
     install ${UNPACKDIR}/${PARTSPEC} ${D}/${BINARY_INSTALL_PATH}/
 }
 

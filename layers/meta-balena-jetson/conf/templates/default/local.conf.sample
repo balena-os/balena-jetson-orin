@@ -6,6 +6,7 @@
 #MACHINE ?= "jetson-orin-nano-seeed-j3010"
 #MACHINE ?= "jetson-orin-nx-seeed-j4012"
 #MACHINE ?= "jetson-orin-nx-xavier-nx-devkit"
+#MACHINE ?= "forecr-dsb-ornx-orin-nx-16gb"
 
 # We use the overlayfs docker storage driver on the Nvidia Boards
 BALENA_STORAGE = "overlay2"

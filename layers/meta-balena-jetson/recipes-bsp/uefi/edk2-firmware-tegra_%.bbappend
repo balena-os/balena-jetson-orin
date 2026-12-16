@@ -7,6 +7,7 @@ DEFAULT_DTB:jetson-orin-nx-seeed-j4012 ="tegra234-p3768-0000+p3767-0000-nv.dtb"
 DEFAULT_DTB:jetson-orin-nano-seeed-j3010 ="tegra234-p3768-0000+p3767-0004-nv-super.dtb"
 DEFAULT_DTB:jetson-agx-orin-devkit-64gb = "tegra234-p3737-0000+p3701-0005-nv.dtb"
 DEFAULT_DTB:forecr-dsb-ornx-orin-nano-8gb = "tegra234-p3768-0000+p3767-0003-nv-super.dtb"
+DEFAULT_DTB:forecr-dsb-ornx-orin-nx-16gb = "tegra234-p3768-0000+p3767-0000-nv-super.dtb"
 
 replace_dtb_placeholder_in_source() {
     if [ -n "${DEFAULT_DTB}" ]; then
@@ -27,12 +28,16 @@ SRC_URI:append = " \
     file://0001-L4TConfiguration-Switch-RootfsRetryCountMax-from-3-t.patch;patchdir=../edk2-nvidia \
 "
 
+SRC_URI:append:forecr-dsb-ornx-orin-nx-16gb = " \
+    file://0001-Orin-Nano-NX-Integrate-with-balena-bootloader-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
+"
+
 SRC_URI:append:jetson-orin-nano-devkit-nvme = " \
-    file://0001-Orin-Nano-Integrate-with-balena-bootloader-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
+    file://0001-Orin-Nano-NX-Integrate-with-balena-bootloader-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
 "
 
 SRC_URI:append:jetson-orin-nano-seeed-j3010 = " \
-    file://0001-Orin-Nano-Integrate-with-balena-bootloader-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
+    file://0001-Orin-Nano-NX-Integrate-with-balena-bootloader-on-L4T-39.2.0.patch;patchdir=../edk2-nvidia \
 "
 
 SRC_URI:append:jetson-orin-nx-xavier-nx-devkit = " \

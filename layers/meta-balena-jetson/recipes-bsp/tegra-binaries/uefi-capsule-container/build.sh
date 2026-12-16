@@ -73,6 +73,14 @@ case "${DEVICE_TYPE}" in
 		sudo ./replace_bsp_files.sh
 		popd
 		;;
+	"forecr-dsb-ornx-orin-nx-16gb")
+                wget https://github.com/forecr/dsboard_ornx_orin_bsp/raw/b155521e1cc864c70138dbf88096f202196aa473/dsboard_ornx_orin_nx_JP7_2_bsp.tar.xz -O /build_dir/dsboard_ornx_orin_nx_JP7_2_bsp.tar.xz
+                pushd /build_dir/
+                tar xf dsboard_ornx_orin_nx_JP7_2_bsp.tar.xz
+                cp -r ./dsboard_ornx_orin_nx_JP7_2_bsp/* .
+                sudo ./replace_bsp_files.sh
+                popd
+                ;;
 	"jetson-orin-nx-xavier-nx-devkit")
 		# Orin NX in Xavier NX Devkit uses the same Orin Nano Devkit machine and only overrides 4 configs
 		tail -n 4 p3509-a02-p3767-0000.conf >> jetson-orin-nano-devkit.conf
@@ -126,5 +134,18 @@ sudo ./l4t_generate_soc_bup.sh -e ${bl_spec} t23x
 sudo ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t23x/bl_only_payload -o ./TEGRA_BL.Cap t234
 
 gzip TEGRA_BL.Cap
+
+# Package of the QSPI images for l4t_flash_from_kernel.sh --qspi-only, used
+# by the flasher instead of a prebuilt boot0 image. The images are built for
+# the board in the QSPI_FLASH_PACKAGE_SPEC board spec entry, without a rootfs.
+if [ -n "${QSPI_FLASH_PACKAGE_SPEC}" ]; then
+	eval "${QSPI_FLASH_PACKAGE_SPEC}"
+	sudo env BOARDID="${boardid}" FAB="${fab}" BOARDSKU="${boardsku}" BOARDREV="${boardrev}" \
+		CHIP_SKU="${chipsku}" NO_RECOVERY_IMG=1 NO_ESP_IMG=1 NO_ROOTFS=1 \
+		./tools/kernel_flash/l4t_create_images_for_kernel_flash.sh --qspi-only \
+		-p "-c ${ToT_BSP}/bootloader/generic/cfg/flash_t234_qspi.xml" "${board}" internal
+
+	sudo tar -czf /build_dir/qspi_flash_package.tar.gz -C tools/kernel_flash images
+fi
 
 exit 0

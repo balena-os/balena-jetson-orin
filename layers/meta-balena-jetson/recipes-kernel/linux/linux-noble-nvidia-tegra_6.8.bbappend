@@ -159,6 +159,11 @@ BALENA_CONFIGS[lan743x] = " \
     CONFIG_LAN743X=m \
 "
 
+BALENA_CONFIGS:append:forecr-dsb-ornx-orin-nano-8gb = " lan743x "
+BALENA_CONFIGS[lan743x] = " \
+    CONFIG_LAN743X=m \
+"
+
 BALENA_CONFIGS:append:jetson-orin-nano-seeed-j3010 = " uvc_gadget "
 BALENA_CONFIGS[uvc_gadget] = " \
     CONFIG_USB_CONFIGFS=m \

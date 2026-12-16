@@ -11,7 +11,7 @@ JETSON_BOARD_SPEC:jetson-agx-orin-devkit-64gb = "jetson_board_spec_agx_64gb.cfg"
 JETSON_BOARD_SPEC:jetson-orin-nano-seeed-j3010 = "jetson_board_spec_j3010_j4012.cfg"
 JETSON_BOARD_SPEC:jetson-orin-nx-seeed-j4012 = "jetson_board_spec_j3010_j4012.cfg"
 JETSON_BOARD_SPEC:forecr-dsb-ornx-orin-nano-8gb = "jetson_board_spec_forecr.cfg"
-
+JETSON_BOARD_SPEC:forecr-dsb-ornx-orin-nx-16gb = "jetson_board_spec_forecr_orin_nx_16gb.cfg"
 SRC_URI = " \
     file://Dockerfile \
     file://build.sh \
@@ -38,6 +38,7 @@ UEFI_CAPSULE:jetson-orin-nano-seeed-j3010 = "TEGRA_BL_Seeed_j3010.Cap.gz"
 UEFI_CAPSULE:jetson-agx-orin-devkit="TEGRA_BL_3701.Cap.gz"
 UEFI_CAPSULE:jetson-agx-orin-devkit-64gb = "TEGRA_BL_3701_64.Cap.gz"
 UEFI_CAPSULE:forecr-dsb-ornx-orin-nano-8gb = "TEGRA_BL_Forecr_ORNX_LAN_Nano_8gb.Cap.gz"
+UEFI_CAPSULE:forecr-dsb-ornx-orin-nx-16gb = "TEGRA_BL_Forecr_ORNX_Orin_NX_16gb.Cap.gz"
 
 # Upstream uefi capsule recipe
 # cannot be built due to python/rust dependencies
@@ -81,7 +82,8 @@ do_compile () {
     IMAGETAG="${PN}:$(date +%s)-${MACHINE}"
 
     DOCKER_API_VERSION=1.24 docker build --tag ${IMAGETAG} ${B}/ --build-arg "DEVICE_TYPE=${MACHINE}"
-    DOCKER_API_VERSION=1.24 docker run --rm -v ${B}/out:/out -v "${HOME}":"${HOME}" -e EDK2_DOCKER_USER_HOME="${HOME}" -e DEVICE_TYPE="${MACHINE}" ${IMAGETAG} su /bin/bash -c "/build_dir/build.sh && cp /build_dir/Linux_for_Tegra/TEGRA_BL.Cap.gz /out/${UEFI_CAPSULE} && cp /build_dir/Linux_for_Tegra/jetson_board_spec.cfg /out/ && cp /build_dir/Linux_for_Tegra/bootloader/tos-optee_t234.img /out && cp ./build_dir/Linux_for_Tegra/kernel/dtb/L4TConfiguration.dtbo /out/"
+    rm -f ${B}/out/qspi_flash_package.tar.gz
+    DOCKER_API_VERSION=1.24 docker run --rm -v ${B}/out:/out -v "${HOME}":"${HOME}" -e EDK2_DOCKER_USER_HOME="${HOME}" -e DEVICE_TYPE="${MACHINE}" -e QSPI_FLASH_PACKAGE_SPEC="${QSPI_FLASH_PACKAGE_SPEC}" ${IMAGETAG} su /bin/bash -c "/build_dir/build.sh && cp /build_dir/Linux_for_Tegra/TEGRA_BL.Cap.gz /out/${UEFI_CAPSULE} && cp /build_dir/Linux_for_Tegra/jetson_board_spec.cfg /out/ && cp /build_dir/Linux_for_Tegra/bootloader/tos-optee_t234.img /out && cp ./build_dir/Linux_for_Tegra/kernel/dtb/L4TConfiguration.dtbo /out/ && { [ ! -f /build_dir/qspi_flash_package.tar.gz ] || cp /build_dir/qspi_flash_package.tar.gz /out/; }"
     DOCKER_API_VERSION=1.24 docker rmi -f ${IMAGETAG}
 }
 
@@ -90,11 +92,33 @@ do_compile[network] = "1"
 do_install() {
     install -d ${D}/opt/tegra-binaries/
     install -m 0644 ${B}/out/${UEFI_CAPSULE} ${D}/opt/tegra-binaries/${UEFI_CAPSULE}
+    if [ -n "${QSPI_FLASH_PACKAGE_SPEC}" ]; then
+        if [ ! -f ${B}/out/qspi_flash_package.tar.gz ]; then
+            bbfatal "QSPI_FLASH_PACKAGE_SPEC is set but no QSPI flash package was generated"
+        fi
+        install -m 0644 ${B}/out/qspi_flash_package.tar.gz ${D}/opt/tegra-binaries/qspi_flash_package.tar.gz
+    fi
 }
 
 do_deploy () {
     mkdir -p ${DEPLOY_DIR_IMAGE}/bootfiles/
+    # For the flasher boot partition
+    if [ -n "${QSPI_FLASH_PACKAGE_SPEC}" ]; then
+        install -d ${DEPLOYDIR}/bootfiles
+        install -m 0644 ${B}/out/qspi_flash_package.tar.gz ${DEPLOYDIR}/bootfiles/
+    fi
 }
+
+# QSPI_FLASH_PACKAGE_SPEC (conf/machine) selects the board spec entry the QSPI
+# flash package used by the flasher is built for. Boards without it keep
+# flashing the prebuilt boot0 image from tegra-flash-dry.
+QSPI_FLASH_PACKAGE_SPEC ??= ""
+
+# The QSPI flash package is only needed by the flasher, which takes it from
+# its boot partition, keep it out of the main package
+PACKAGES =+ "${PN}-qspi-flash-package"
+FILES:${PN}-qspi-flash-package = " /opt/tegra-binaries/qspi_flash_package.tar.gz "
+ALLOW_EMPTY:${PN}-qspi-flash-package = "1"
 
 FILES:${PN} = " /opt/tegra-binaries/ "
 

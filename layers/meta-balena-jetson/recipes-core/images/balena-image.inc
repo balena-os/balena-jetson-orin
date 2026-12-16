@@ -28,9 +28,17 @@ BALENA_BOOT_PARTITION_FILES:append:jetson-orin-nano-seeed-j3010 = " \
     balena-bootloader/extlinux.conf:/boot/extlinux/extlinux.conf \
 "
 
+BALENA_BOOT_PARTITION_FILES:append:forecr-dsb-ornx-orin-nx-16gb = " \
+    balena-bootloader/${BALENA_BOOTLOADER_KERNEL_IMAGETYPE}-initramfs-${MACHINE}.bin:/boot/${BALENA_BOOTLOADER_KERNEL_IMAGETYPE} \
+    balena-bootloader/extlinux.conf:/boot/extlinux/extlinux.conf \
+"
+
+
 BALENA_BOOTLOADER_DEPLOY = ""
 BALENA_BOOTLOADER_DEPLOY:jetson-orin-nano-devkit-nvme = "virtual/balena-bootloader:do_deploy"
 BALENA_BOOTLOADER_DEPLOY:jetson-orin-nano-seeed-j3010 = "virtual/balena-bootloader:do_deploy"
+BALENA_BOOTLOADER_DEPLOY:forecr-dsb-ornx-orin-nx-16gb = "virtual/balena-bootloader:do_deploy"
+
 do_rootfs[depends] += "${BALENA_BOOTLOADER_DEPLOY}"
 do_image_balenaos_img[depends] += "${BALENA_BOOTLOADER_DEPLOY}"
 
@@ -45,4 +53,6 @@ python balena_bootloader_dtbs_handler () {
 BALENA_BOOTLOADER_PREFUNCS = ""
 BALENA_BOOTLOADER_PREFUNCS:jetson-orin-nano-devkit-nvme = "balena_bootloader_dtbs_handler"
 BALENA_BOOTLOADER_PREFUNCS:jetson-orin-nano-seeed-j3010 = "balena_bootloader_dtbs_handler"
+BALENA_BOOTLOADER_PREFUNCS:forecr-dsb-ornx-orin-nx-16gb = "balena_bootloader_dtbs_handler"
+
 do_resin_boot_dirgen_and_deploy[prefuncs] += "${BALENA_BOOTLOADER_PREFUNCS}"
