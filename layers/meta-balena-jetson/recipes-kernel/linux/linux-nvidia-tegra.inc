@@ -7,6 +7,10 @@ KERNEL_ARGS += "${@bb.utils.contains('DISTRO_FEATURES','osdev-image',' mminit_lo
 KERNEL_ARGS:remove = "nospectre_bhb"
 KERNEL_ARGS:remove = "firmware_class.path=/etc/firmware"
 
+# The standard Nvidia L4T kernel is used on the Orins
+# with which nvethernet should be used.
+KERNEL_ARGS:append = " module_blacklist=dwmac_tegra "
+
 DEFAULT_SEEED_OVERLAYS = ",/boot/devicetree/tegra234-dcb-p3767-0000-hdmi.dtbo,/boot/devicetree/tegra234-p3767-camera-p3768-imx219-dual-seeed.dtbo"
 
 DTB_OVERLAYS:jetson-agx-orin-devkit-64gb = "/boot/devicetree/tegra234-p3737-0000+p3701-0000-dynamic.dtbo"
