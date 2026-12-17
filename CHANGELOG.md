@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.3.3+rev3
+## (2026-12-17)
+
+* linux-nvidia-tegra: Prefer nvethernet on stock L4T kernel [Alexandru Costache]
+
 # v9.3.3+rev2
 ## (2026-12-10)
 

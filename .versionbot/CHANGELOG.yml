@@ -1,4 +1,22 @@
 - commits:
+    - subject: "linux-nvidia-tegra: Prefer nvethernet on stock L4T kernel"
+      hash: 04a51ef3e9674e2d032a3b96acded4bbec241480
+      body: >
+        and blacklist the upstream mainline Linux dwmac_tegra driver to prevent
+        it
+
+        from being loaded. The L4T Ubuntu rootfs blacklists this driver too.
+      footer:
+        Changelog-entry: "linux-nvidia-tegra: Prefer nvethernet on stock L4T kernel"
+        changelog-entry: "linux-nvidia-tegra: Prefer nvethernet on stock L4T kernel"
+        Signed-off-by: Alexandru Costache <alexandru@balena.io>
+        signed-off-by: Alexandru Costache <alexandru@balena.io>
+      author: Alexandru Costache
+      nested: []
+  version: 9.3.3+rev3
+  title: ""
+  date: 2026-12-17T09:55:45.927Z
+- commits:
     - subject: Boot the Orin Nano using balena bootloader
       hash: 4ec51e4f4a9fc3bd9c8c6480031fb37ce9136f13
       body: |
