@@ -24,6 +24,14 @@ BALENA_CONFIGS[debug_kmemleak] = " \
     CONFIG_PSTORE=n \
 "
 
+# MGBE ports must be driven by the out-of-tree nvethernet, as on stock L4T where
+# nvidia-preferred-oot-modules.conf keeps dwmac_tegra away. dwmac_tegra binds first
+# otherwise and never brings the SerDes lane back after a link drop.
+BALENA_CONFIGS:append = " no-dwmac-tegra"
+BALENA_CONFIGS[no-dwmac-tegra] = " \
+    CONFIG_DWMAC_TEGRA=n \
+"
+
 BALENA_CONFIGS:append = " compat"
 BALENA_CONFIGS[compat] = " \
                 CONFIG_COMPAT=y \
