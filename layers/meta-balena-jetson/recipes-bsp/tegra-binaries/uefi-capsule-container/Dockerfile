@@ -1,6 +1,6 @@
 # This is the base image as the one
 # used for building the UEFI firmware
-FROM ghcr.io/tianocore/containers/ubuntu-22-dev:latest
+FROM ghcr.io/tianocore/containers/ubuntu-22-dev:latest@sha256:695b3c21110a9838d6845e6161d9142638cf8db7b8d73797ee33a9ef81d5c070
 
 ARG DEVICE_TYPE
 ARG DEFAULT_DTB
