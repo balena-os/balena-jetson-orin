@@ -73,7 +73,7 @@ So the toolkit alone builds with a private toolchain:
 
 `libnvidia-container` declares `go 1.17` and builds with the build's Go.
 
-When oe-core moves past 1.26.4, rename `nvruntime-go-native_1.26.4.bb` to match.
+When oe-core moves past 1.26.11, rename `nvruntime-go-native_1.26.11.bb` to match.
 Its `require` fails until you do.
 
 ## The `docker` RDEPENDS
