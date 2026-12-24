@@ -1,6 +1,12 @@
 Change log
 -----------
 
+# v9.4.4
+## (2026-12-24)
+
+* layers/meta-balena: Update to v9.4.4 [Alexandru Costache]
+* layers/openembedded-core: Pin to Wrynose [Alexandru Costache]
+
 # v9.3.3+rev5
 ## (2026-12-19)
 

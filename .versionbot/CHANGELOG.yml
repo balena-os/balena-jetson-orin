@@ -1,4 +1,32 @@
 - commits:
+    - subject: "layers/meta-balena: Update to v9.4.4"
+      hash: dfe0b6b0b66b9abbf9b66542c7f86f5976c493e3
+      body: ""
+      footer:
+        Changelog-entry: "layers/meta-balena: Update to v9.4.4"
+        changelog-entry: "layers/meta-balena: Update to v9.4.4"
+        Signed-off-by: Alexandru Costache <alexandru@balena.io>
+        signed-off-by: Alexandru Costache <alexandru@balena.io>
+      author: Alexandru Costache
+      nested: []
+    - subject: "layers/openembedded-core: Pin to Wrynose"
+      hash: aa6e7cc24e60b8b4a449e241a9dcca58bf05460b
+      body: |
+        This submodule was pointing to blacksail
+        pre-release by mistake. Let's switch it
+        to Wrynose until blacksail support is added
+        in meta-balena.
+      footer:
+        Changelog-entry: "layers/openembedded-core: Pin to Wrynose"
+        changelog-entry: "layers/openembedded-core: Pin to Wrynose"
+        Signed-off-by: Alexandru Costache <alexandru@balena.io>
+        signed-off-by: Alexandru Costache <alexandru@balena.io>
+      author: Alexandru Costache
+      nested: []
+  version: 9.4.4
+  title: ""
+  date: 2026-12-24T10:00:37.542Z
+- commits:
     - subject: Update balena-os/github-workflows to
         ed39d5fa46412e4bfee86c0cdedd1ef4e698b377
       hash: 150c1ba3fbf5a9449a696c2766532cd8b4038e84
