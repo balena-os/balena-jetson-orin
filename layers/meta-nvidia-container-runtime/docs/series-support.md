@@ -31,6 +31,6 @@ genuinely **porting** the NVIDIA recipes, not copying them.
 
 ## Go toolchain
 
-The toolkit builds with a private Go 1.26.4 (`nvruntime-go-native`), which
-`require`s oe-core's `go-binary-native_1.26.4.bb`. That recipe exists only from
+The toolkit builds with a private Go 1.26.11 (`nvruntime-go-native`), which
+`require`s oe-core's `go-binary-native_1.26.11.bb`. That recipe exists only from
 wrynose on. See [toolkit.md](toolkit.md#go-toolchain).
